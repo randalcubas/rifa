@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sorteio Final</title>
+</head>
+<body>
+    <h1>Sorteio: {{ sorteio['nome'] }}</h1>
+
+    {% if vencedor %}
+        <h2>🎉 Vencedor: {{ vencedor['nome'] }} — Nº {{ vencedor['numero'] }} 🎉</h2>
+    {% else %}
+        <p>Não há participantes neste sorteio.</p>
+    {% endif %}
+
+    <a href="{{ url_for('gerenciar_participantes', sorteio_id=sorteio['id']) }}">Voltar</a>
+</body>
+</html>

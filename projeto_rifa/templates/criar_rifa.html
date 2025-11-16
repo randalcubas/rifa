@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Rifa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Criar Rifa</h1>
+
+    <form method="POST" action="/criar">
+        <label>Nome do sorteio:</label>
+        <input type="text" name="nome_rifa" required>
+
+        <label>Descrição:</label>
+        <textarea name="descricao" required></textarea>
+
+        <button type="submit">Criar</button>
+    </form>
+</body>
+</html>

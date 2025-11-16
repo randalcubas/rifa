@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Participante</title>
+</head>
+<body>
+    <h1>Editar Participante</h1>
+
+    <form method="POST" action="{{ url_for('editar_participante', id=participante['id']) }}">
+        <input type="hidden" name="sorteio_id" value="{{ participante['sorteio_id'] }}">
+
+        <label>Nome:</label>
+        <input type="text" name="nome" value="{{ participante['nome'] }}" required>
+
+        <label>Número:</label>
+        <input type="number" name="numero" value="{{ participante['numero'] }}" required>
+
+        <button type="submit">Salvar</button>
+    </form>
+
+    <a href="{{ url_for('gerenciar_participantes', sorteio_id=participante['sorteio_id']) }}">Voltar</a>
+</body>
+</html>

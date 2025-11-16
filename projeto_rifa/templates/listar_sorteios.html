@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Sorteios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Lista de Sorteios</h1>
+
+    <a href="/">Criar novo sorteio</a>
+
+    <ul>
+        {% for s in sorteios %}
+        <li>
+            <strong>{{ s['nome'] }}</strong> - {{ s['descricao']}}
+            <a href="{{ url_for('gerenciar_participantes', sorteio_id=s['id']) }}">[Gerenciar participantes]</a>
+        </li>
+        {% else %}
+        <li>Nenhum sorteio cadastrado ainda.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

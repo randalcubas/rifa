@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Participantes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Participantes de {{ sorteio['nome'] }}</h1>
+
+    <form method="POST" action="{{ url_for('adicionar_participante', sorteio_id=sorteio['id']) }}">
+        <label>Nome do participante:</label>
+        <input type="text" name="nome" required>
+
+        <label>Número da rifa:</label>
+        <input type="number" name="numero" required>
+
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <h2>Lista de participantes</h2>
+    <ul>
+        {% for p in participantes %}
+        <li>
+            Nº {{ p['numero'] }} — {{ p['nome'] }}
+            <a href="{{ url_for('editar_participante', id=p['id'], sorteio_id=sorteio['id']) }}">[Editar]</a>
+        </li>
+        {% else %}
+        <li>Nenhum participante ainda.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{{ url_for('realizar_sorteio', sorteio_id=sorteio['id']) }}">
+        🎲 Realizar Sorteio <br>
+    </a>
+
+    <a href="{{ url_for('listar_sorteios') }}">Voltar aos sorteios</a>
+</body>
+</html>
